@@ -1,0 +1,490 @@
+{
+ "_doc": "Traductions anglaises des textes venant de results/ et sofr_lab/methods/. « fr » est la phrase d'origine : si elle change, la traduction est périmée et le site affiche le français, signalé.",
+ "families": {
+  "noyaux et analogues": "kernels and analogs",
+  "gradient boosting": "gradient boosting",
+  "direction": "direction",
+  "combinaison": "combination",
+  "forêt aléatoire": "random forest",
+  "modèles à état": "state-space models",
+  "linéaire": "linear",
+  "réseau de neurones": "neural network",
+  "référence": "benchmark",
+  "changement de régime": "regime switching",
+  "structurel": "structural",
+  "déclenchement": "triggered",
+  "séries temporelles": "time series",
+  "système multivarié": "multivariate system",
+  "transformer": "transformer"
+ },
+ "methods": {
+  "analog_days": {
+   "label": {
+    "fr": "Jours analogues",
+    "en": "Analog days"
+   },
+   "description": {
+    "fr": "Moyenne robuste des surprises des 60 journées passées les plus semblables (place dans le mois, règlements, régime, mouvement récent), corrigée des différences restantes et arrondie au pb.",
+    "en": "Robust average of the surprises on the 60 most similar past days (point in the month, settlements, regime, recent moves), adjusted for remaining differences and rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (40 essais). TEST et FRESH évalués à la fin.",
+    "en": "Settings chosen on the validation period (40 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "boost_lgbm_l1": {
+   "label": {
+    "fr": "LightGBM, perte absolue",
+    "en": "LightGBM, absolute loss"
+   },
+   "description": {
+    "fr": "Petits arbres LightGBM qui visent la médiane de la variation du SOFR, ramenée à la volatilité récente.",
+    "en": "Small LightGBM trees targeting the median change in SOFR, scaled by recent volatility."
+   }
+  },
+  "boost_mix": {
+   "label": {
+    "fr": "Boosting combiné (LightGBM + XGBoost)",
+    "en": "Combined boosting (LightGBM + XGBoost)"
+   },
+   "description": {
+    "fr": "Moyenne simple des deux boostings, arrondie au point de base.",
+    "en": "Simple average of the two boosting models, rounded to the basis point."
+   }
+  },
+  "boost_xgb_huber": {
+   "label": {
+    "fr": "XGBoost, perte de Huber",
+    "en": "XGBoost, Huber loss"
+   },
+   "description": {
+    "fr": "Petits arbres XGBoost avec une perte peu sensible aux pics, sur une cible ramenée à la volatilité récente.",
+    "en": "Small XGBoost trees with a loss that is not very sensitive to spikes, on a target scaled by recent volatility."
+   },
+   "notes": {
+    "fr": "Variante principale choisie sur VALID.",
+    "en": "Main variant, chosen on the validation period."
+   }
+  },
+  "dir_mix": {
+   "label": {
+    "fr": "Sens et amplitude combinés",
+    "en": "Direction and size combined"
+   },
+   "description": {
+    "fr": "Sens (baisse, stable, hausse) : loi ordinale et petits arbres LightGBM combinés, température recalibrée sur le passé. Amplitude : loi ordinale au pb.",
+    "en": "Direction (lower, unchanged, higher): an ordinal distribution combined with small LightGBM trees, with temperature recalibrated on past data. Size: bp-level ordinal distribution."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (37 essais). TEST et FRESH évalués à la fin.",
+    "en": "Settings chosen on the validation period (37 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "dir_ordinal": {
+   "label": {
+    "fr": "Loi au point de base (ordinale)",
+    "en": "Basis-point distribution (ordinal)"
+   },
+   "description": {
+    "fr": "Probabilité de chaque variation entière en pb : loi de Student découpée au pb, masse en plus sur « aucun mouvement », centre et largeur variables. Sens recalibré sur le passé.",
+    "en": "Probability of each whole-bp change: a Student t distribution cut into 1 bp buckets, with extra mass on “no move” and a center and width that vary with conditions. Direction recalibrated on past data."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (37 essais). TEST et FRESH évalués à la fin.",
+    "en": "Settings chosen on the validation period (37 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "ens_mean": {
+   "label": {
+    "fr": "Combinaison de huit modèles",
+    "en": "Eight-model combination"
+   },
+   "description": {
+    "fr": "Moyenne à poids égaux de huit modèles de familles différentes, arrondie au pb. Intervalle : moyenne de trois lois de probabilité (deux ordinales, une forêt).",
+    "en": "Equal-weighted average of eight models from different families, rounded to the bp. Interval: average of three probability distributions (two ordinal, one forest)."
+   },
+   "notes": {
+    "fr": "Membres et étirement choisis sur VALID (39 essais). TEST et FRESH évalués à la fin.",
+    "en": "Members and scaling chosen on the validation period (39 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "ens_stretch": {
+   "label": {
+    "fr": "Combinaison de huit modèles, étirée",
+    "en": "Eight-model combination, scaled up"
+   },
+   "description": {
+    "fr": "Même combinaison, multipliée par 1,1 avant l'arrondi : les membres, robustes, sont prudents et leur moyenne l'est encore plus. Même intervalle.",
+    "en": "Same combination, multiplied by 1.1 before rounding: the members are robust and therefore cautious, and their average even more so. Same interval."
+   },
+   "notes": {
+    "fr": "Membres et étirement choisis sur VALID (39 essais). TEST et FRESH évalués à la fin.",
+    "en": "Members and scaling chosen on the validation period (39 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "forest_local": {
+   "label": {
+    "fr": "Forêt localement linéaire",
+    "en": "Locally linear forest"
+   },
+   "description": {
+    "fr": "Forêt de quantiles dont les séances voisines sont corrigées par une petite régression robuste locale (retour à la moyenne, calendrier, règlements du Trésor), prévision arrondie au pb.",
+    "en": "Quantile forest whose neighboring sessions are adjusted by a small, local robust regression (mean reversion, calendar, Treasury settlements). Forecast rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (38 essais, plus le recalage de l'intervalle).",
+    "en": "Settings chosen on the validation period (38 trials, plus the interval recalibration)."
+   }
+  },
+  "forest_quantile": {
+   "label": {
+    "fr": "Forêt de quantiles",
+    "en": "Quantile forest"
+   },
+   "description": {
+    "fr": "Séances passées semblables, trouvées par une forêt aléatoire : prévision par leur moyenne pondérée (variations bornées), intervalle par leurs quantiles 10 % et 90 % recalés.",
+    "en": "Similar past sessions found by a random forest: the forecast is their weighted average (changes capped), the interval their recalibrated 10% and 90% quantiles."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (38 essais, plus le recalage de l'intervalle).",
+    "en": "Settings chosen on the validation period (38 trials, plus the interval recalibration)."
+   }
+  },
+  "kalman_dma": {
+   "label": {
+    "fr": "Moyenne dynamique de filtres",
+    "en": "Dynamic model averaging of filters"
+   },
+   "description": {
+    "fr": "Dix filtres (niveau local, coefficients variables, ancre) combinés ; les poids suivent chaque jour leurs erreurs récentes.",
+    "en": "Ten filters (local level, time-varying coefficients, anchor) combined, with weights that follow their recent errors day by day."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (journal dans le notebook 14).",
+    "en": "Settings chosen on the validation period (log in notebook 14)."
+   }
+  },
+  "kalman_local": {
+   "label": {
+    "fr": "Kalman, niveau local",
+    "en": "Kalman, local level"
+   },
+   "description": {
+    "fr": "Filtre de Kalman robuste : niveau local de l'écart SOFR-IORB, composante passagère, effets calendaires et règlements du Trésor dont l'ampleur évolue chaque jour.",
+    "en": "Robust Kalman filter: local level of the SOFR-IORB spread, a transitory component, and calendar and Treasury settlement effects whose size evolves daily."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (journal dans le notebook 14).",
+    "en": "Settings chosen on the validation period (log in notebook 14)."
+   }
+  },
+  "kalman_tvp": {
+   "label": {
+    "fr": "Régression à coefficients variables",
+    "en": "Time-varying coefficient regression"
+   },
+   "description": {
+    "fr": "Régression de l'écart à l'ancre avec facteur d'oubli : les coefficients s'adaptent au régime de liquidité.",
+    "en": "Regression of the gap to the anchor with a forgetting factor, so coefficients adapt to the liquidity regime."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (journal dans le notebook 14).",
+    "en": "Settings chosen on the validation period (log in notebook 14)."
+   }
+  },
+  "kernel_svr": {
+   "label": {
+    "fr": "SVR à noyau gaussien",
+    "en": "SVR with Gaussian kernel"
+   },
+   "description": {
+    "fr": "Régression à vecteurs de support : la prévision s'appuie sur les journées passées qui ressemblent à celle du jour. Variables normalisées par la volatilité récente, prévision arrondie au pb.",
+    "en": "Support vector regression: the forecast draws on past days that resemble today. Inputs scaled by recent volatility, forecast rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (40 essais). TEST et FRESH évalués à la fin.",
+    "en": "Settings chosen on the validation period (40 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "linear_blend": {
+   "label": {
+    "fr": "Linéaire robuste combiné",
+    "en": "Robust linear blend"
+   },
+   "description": {
+    "fr": "Moyenne de quatre régressions de Huber pénalisées (deux échelles de volatilité, deux mémoires), arrondie au pb.",
+    "en": "Average of four penalized Huber regressions (two volatility scales, two memory lengths), rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (40 essais). TEST et FRESH évalués à la fin.",
+    "en": "Settings chosen on the validation period (40 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "linear_huber": {
+   "label": {
+    "fr": "Linéaire robuste (Huber + Ridge)",
+    "en": "Robust linear (Huber + ridge)"
+   },
+   "description": {
+    "fr": "Régression linéaire à perte de Huber et pénalité Ridge, variables normalisées par la volatilité récente, interactions calendrier x régime, prévision arrondie au pb.",
+    "en": "Linear regression with Huber loss and a ridge penalty, inputs scaled by recent volatility, calendar-by-regime interactions, forecast rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (40 essais). TEST et FRESH évalués à la fin.",
+    "en": "Settings chosen on the validation period (40 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "nn_gru": {
+   "label": {
+    "fr": "Réseau récurrent (GRU)",
+    "en": "Recurrent network (GRU)"
+   },
+   "description": {
+    "fr": "Petit GRU qui lit les 20 dernières séances, puis perceptron avec les variables du jour ; moyenne de plusieurs graines, prévision arrondie au pb.",
+    "en": "A small GRU that reads the last 20 sessions, followed by a perceptron on the day's variables. Average of several seeds, forecast rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (34 essais). TEST et FRESH évalués à la fin.",
+    "en": "Settings chosen on the validation period (34 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "nn_mlp": {
+   "label": {
+    "fr": "Perceptron (MLP)",
+    "en": "Perceptron (MLP)"
+   },
+   "description": {
+    "fr": "Perceptron à une couche cachée, fortement régularisé, moyenne de plusieurs graines, prévision arrondie au pb.",
+    "en": "Perceptron with one hidden layer, heavily regularized. Average of several seeds, forecast rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (34 essais). TEST et FRESH évalués à la fin.",
+    "en": "Settings chosen on the validation period (34 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "nn_residual": {
+   "label": {
+    "fr": "Linéaire + réseau résiduel",
+    "en": "Linear + residual network"
+   },
+   "description": {
+    "fr": "Régression de Huber corrigée par un petit perceptron (moyenne de plusieurs graines), variables normalisées par la volatilité récente, prévision arrondie au pb.",
+    "en": "Huber regression adjusted by a small perceptron (average of several seeds), inputs scaled by recent volatility, forecast rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (34 essais). TEST et FRESH évalués à la fin.",
+    "en": "Settings chosen on the validation period (34 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "persistence": {
+   "label": {
+    "fr": "Persistance (SOFR J-1)",
+    "en": "Persistence (previous SOFR)"
+   },
+   "description": {
+    "fr": "Le SOFR de demain est égal à celui d'hier.",
+    "en": "Tomorrow's SOFR equals yesterday's."
+   }
+  },
+  "policy_anchor": {
+   "label": {
+    "fr": "Persistance ajustée de la Fed",
+    "en": "Fed-adjusted persistence"
+   },
+   "description": {
+    "fr": "SOFR de la veille plus la variation de l'IORB déjà annoncée et effective le jour même.",
+    "en": "Previous day's SOFR plus any change in IORB already announced and effective that day."
+   }
+  },
+  "regime_mix": {
+   "label": {
+    "fr": "Mélange d'experts par régime",
+    "en": "Regime-based mixture of experts"
+   },
+   "description": {
+    "fr": "Moyenne de deux modèles à régimes : régime lu dans les erreurs de prévision, et régime lu dans la volatilité, l'écart SOFR-IORB et l'encours ON RRP. Arrondi au pb.",
+    "en": "Average of two regime models: one reads the regime from forecast errors, the other from volatility, the SOFR-IORB spread and ON RRP take-up. Rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (19 essais). TEST et FRESH calculés une fois, variantes figées.",
+    "en": "Settings chosen on the validation period (19 trials). Test and recent periods run once, with the variants frozen."
+   }
+  },
+  "regime_msr": {
+   "label": {
+    "fr": "Régression à changement de régime",
+    "en": "Markov-switching regression"
+   },
+   "description": {
+    "fr": "Deux régressions robustes, marché calme et marché tendu, pondérées par la probabilité filtrée de chaque régime (chaîne de Markov, filtre de Hamilton). Arrondi au pb.",
+    "en": "Two robust regressions, calm market and stressed market, weighted by the filtered probability of each regime (Markov chain, Hamilton filter). Rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (19 essais). TEST et FRESH calculés une fois, variantes figées.",
+    "en": "Settings chosen on the validation period (19 trials). Test and recent periods run once, with the variants frozen."
+   }
+  },
+  "seq_momentum": {
+   "label": {
+    "fr": "Linéaire + réseau, avec momentum",
+    "en": "Linear + network, with momentum"
+   },
+   "description": {
+    "fr": "Régression de Huber corrigée par un petit perceptron ; aux variables habituelles s'ajoutent des mesures de momentum (pente, somme, part de hausses, paniers de 10 jours). Prévision arrondie au pb.",
+    "en": "Huber regression adjusted by a small perceptron, with momentum measures added to the usual variables (slope, sum, share of up days, 10-day baskets). Forecast rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (34 essais). TEST déjà vu par de nombreuses méthodes du projet.",
+    "en": "Settings chosen on the validation period (34 trials). The test period had already been seen by many methods in the project."
+   }
+  },
+  "seq_transformer": {
+   "label": {
+    "fr": "Petit Transformer",
+    "en": "Small Transformer"
+   },
+   "description": {
+    "fr": "Transformer très réduit qui lit les dernières séances et le jour J ; moyenne de plusieurs graines, prévision arrondie au pb. Demande torch.",
+    "en": "A very small Transformer that reads the latest sessions and the day itself. Average of several seeds, forecast rounded to the bp. Requires torch."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (34 essais). TEST déjà vu par de nombreuses méthodes du projet.",
+    "en": "Settings chosen on the validation period (34 trials). The test period had already been seen by many methods in the project."
+   }
+  },
+  "seq_window10": {
+   "label": {
+    "fr": "Perceptron sur 10 séances glissantes",
+    "en": "Perceptron on a 10-day rolling window"
+   },
+   "description": {
+    "fr": "Perceptron qui lit la fenêtre brute des 10 dernières séances (variation du SOFR, écart au TGCR, volume) et les variables du jour J. Prévision arrondie au pb.",
+    "en": "Perceptron that reads the raw window of the last 10 sessions (SOFR change, spread to TGCR, volume) along with the day's variables. Forecast rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (34 essais). TEST déjà vu par de nombreuses méthodes du projet.",
+    "en": "Settings chosen on the validation period (34 trials). The test period had already been seen by many methods in the project."
+   }
+  },
+  "struct_liquidity": {
+   "label": {
+    "fr": "Modèle structurel de liquidité",
+    "en": "Structural liquidity model"
+   },
+   "description": {
+    "fr": "Courbe de demande de réserves, effets de fin de mois et de règlement amplifiés quand les réserves sont rares, retour au calme après un choc. Dix-huit paramètres bornés et interprétables.",
+    "en": "Reserve demand curve, month-end and settlement effects amplified when reserves are scarce, and a return to calm after a shock. Eighteen bounded, interpretable parameters."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (37 essais). TEST et FRESH évalués à la fin.",
+    "en": "Settings chosen on the validation period (37 trials). Test and recent periods evaluated at the end."
+   }
+  },
+  "trig_event": {
+   "label": {
+    "fr": "Déclenchement les jours d'événement",
+    "en": "Event-day trigger"
+   },
+   "description": {
+    "fr": "Moyenne de quatre modèles les jours ordinaires. En fin et début de mois et les jours de règlement de coupons, un cinquième modèle, à mémoire courte, s'ajoute. Arrondi au pb.",
+    "en": "Average of four models on ordinary days. At month-end, at the start of the month and on coupon settlement days, a fifth, short-memory model joins in. Rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (40 essais). TEST et FRESH calculés une fois, variantes figées. TEST déjà vu par d'autres méthodes du projet.",
+    "en": "Settings chosen on the validation period (40 trials). Test and recent periods run once, with the variants frozen. The test period had already been seen by other methods in the project."
+   }
+  },
+  "trig_vol": {
+   "label": {
+    "fr": "Poids selon la volatilité",
+    "en": "Volatility-based weights"
+   },
+   "description": {
+    "fr": "Quatre modèles, pondérés selon leurs erreurs passées dans un état de volatilité semblable (moyenne des variations des 5 dernières séances). Arrondi au pb.",
+    "en": "Four models, weighted by their past errors in a similar volatility state (average move over the last 5 sessions). Rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (40 essais). TEST et FRESH calculés une fois, variantes figées. TEST déjà vu par d'autres méthodes du projet.",
+    "en": "Settings chosen on the validation period (40 trials). Test and recent periods run once, with the variants frozen. The test period had already been seen by other methods in the project."
+   }
+  },
+  "ts_arimax": {
+   "label": {
+    "fr": "ARIMAX (1,1,1) + GARCH",
+    "en": "ARIMAX (1,1,1) + GARCH"
+   },
+   "description": {
+    "fr": "ARIMA sur l'écart SOFR-IORB avec calendrier et règlements du Trésor, intervalle GARCH(1,1).",
+    "en": "ARIMA on the SOFR-IORB spread with calendar and Treasury settlement regressors, and a GARCH(1,1) interval."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (41 essais). TEST et FRESH calculés une fois.",
+    "en": "Settings chosen on the validation period (41 trials). Test and recent periods run once."
+   }
+  },
+  "ts_arimax_mix": {
+   "label": {
+    "fr": "Moyenne ARIMAX différence et niveau + GARCH",
+    "en": "Average of differenced and level ARIMAX + GARCH"
+   },
+   "description": {
+    "fr": "Moyenne simple des deux ARIMAX (avec et sans racine unitaire), intervalle GARCH(1,1).",
+    "en": "Simple average of the two ARIMAX models (with and without a unit root), with a GARCH(1,1) interval."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (41 essais). TEST et FRESH calculés une fois.",
+    "en": "Settings chosen on the validation period (41 trials). Test and recent periods run once."
+   }
+  },
+  "ts_armax_level": {
+   "label": {
+    "fr": "ARMAX (2,1) en niveau + GARCH",
+    "en": "ARMAX (2,1) in levels + GARCH"
+   },
+   "description": {
+    "fr": "ARMA sur le niveau de l'écart SOFR-IORB, retour vers une moyenne estimée sur deux ans, mêmes régresseurs.",
+    "en": "ARMA on the level of the SOFR-IORB spread, reverting to a mean estimated over two years, with the same regressors."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (41 essais). TEST et FRESH calculés une fois.",
+    "en": "Settings chosen on the validation period (41 trials). Test and recent periods run once."
+   }
+  },
+  "var_vecm": {
+   "label": {
+    "fr": "VECM robuste (SOFR, TGCR, EFFR)",
+    "en": "Robust VECM (SOFR, TGCR, EFFR)"
+   },
+   "description": {
+    "fr": "Système à correction d'erreur sur les taux au jour le jour en écart à l'IORB : retour vers les écarts d'équilibre récents, calendrier, Trésor et opérations de la Fed. Arrondi au pb.",
+    "en": "Error-correction system on overnight rates as spreads to IORB: reversion to recent equilibrium spreads, calendar, Treasury and Fed operations. Rounded to the bp."
+   },
+   "notes": {
+    "fr": "Réglages choisis sur VALID (20 essais). TEST et FRESH calculés une fois, variantes figées.",
+    "en": "Settings chosen on the validation period (20 trials). Test and recent periods run once, with the variants frozen."
+   }
+  }
+ },
+ "texts": {
+  "Choix principal": "Main choice",
+  "Moins bonne en validation": "Weaker in validation",
+  "Retenue pour expliquer": "Selected for its explanations",
+  "Retenue pour ses exemples": "Selected for its examples",
+  "Retenue, arbres": "Selected, trees",
+  "Retenue, combinaison": "Selected, combination",
+  "Retenue, donne le signal": "Selected, provides the signal",
+  "Retenue, séances voisines": "Selected, neighboring sessions",
+  "Référence simple": "Simple benchmark",
+  "Référence à battre": "Benchmark to beat",
+  "Très proche de la loi au pb": "Very close to the basis-point distribution",
+  "Très proche des jours analogues": "Very close to analog days",
+  "Variante de XGBoost": "Variant of XGBoost",
+  "Variante de la combinaison étirée": "Variant of the scaled-up combination",
+  "Variante de la forêt locale": "Variant of the local forest",
+  "Variante des jours analogues": "Variant of analog days",
+  "Écartée, erreur plus forte": "Dropped, larger error",
+  "Loi au point de base (ordinale) : choisie sur la validation parce qu'elle est simple et donne une loi de probabilité complète. Sur le test, son erreur moyenne est de 1,49 pb, contre 2,12 pour la référence. L'ordre entre les meilleures méthodes n'est pas établi : leurs écarts sont trop petits.": "Basis-point distribution (ordinal): chosen on the validation period because it is simple and gives a full probability distribution. In the test period its average error is 1.49 bp, against 2.12 for the benchmark. The ranking among the best methods is not established: the gaps between them are too small.",
+  "Déclencheur sans gain prouvé": "Trigger with no proven gain",
+  "Momentum sans gain": "No gain from momentum"
+ }
+}

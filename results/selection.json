@@ -1,0 +1,255 @@
+{
+  "champion": "dir_ordinal",
+  "retained": [
+    "dir_ordinal",
+    "ens_stretch",
+    "boost_xgb_huber",
+    "forest_local",
+    "struct_liquidity",
+    "dir_mix",
+    "analog_days"
+  ],
+  "ranking": [
+    {
+      "name": "dir_ordinal",
+      "label": "Loi au point de base (ordinale)",
+      "family": "direction",
+      "verdict": "Choix principal",
+      "score": 17.4
+    },
+    {
+      "name": "ens_stretch",
+      "label": "Combinaison de huit modèles, étirée",
+      "family": "combinaison",
+      "verdict": "Retenue, combinaison",
+      "score": 19.9
+    },
+    {
+      "name": "boost_xgb_huber",
+      "label": "XGBoost, perte de Huber",
+      "family": "gradient boosting",
+      "verdict": "Retenue, arbres",
+      "score": 17.2
+    },
+    {
+      "name": "forest_local",
+      "label": "Forêt localement linéaire",
+      "family": "forêt aléatoire",
+      "verdict": "Retenue, séances voisines",
+      "score": 16.6
+    },
+    {
+      "name": "struct_liquidity",
+      "label": "Modèle structurel de liquidité",
+      "family": "structurel",
+      "verdict": "Retenue pour expliquer",
+      "score": 16.1
+    },
+    {
+      "name": "dir_mix",
+      "label": "Sens et amplitude combinés",
+      "family": "direction",
+      "verdict": "Retenue, donne le signal",
+      "score": 16.1
+    },
+    {
+      "name": "analog_days",
+      "label": "Jours analogues",
+      "family": "noyaux et analogues",
+      "verdict": "Retenue pour ses exemples",
+      "score": 15.3
+    },
+    {
+      "name": "trig_event",
+      "label": "Déclenchement les jours d'événement",
+      "family": "déclenchement",
+      "verdict": "Déclencheur sans gain prouvé",
+      "score": 19.4
+    },
+    {
+      "name": "ens_mean",
+      "label": "Combinaison de huit modèles",
+      "family": "combinaison",
+      "verdict": "Variante de la combinaison étirée",
+      "score": 18.7
+    },
+    {
+      "name": "trig_vol",
+      "label": "Poids selon la volatilité",
+      "family": "déclenchement",
+      "verdict": "Déclencheur sans gain prouvé",
+      "score": 18.4
+    },
+    {
+      "name": "kernel_svr",
+      "label": "SVR à noyau gaussien",
+      "family": "noyaux et analogues",
+      "verdict": "Variante des jours analogues",
+      "score": 17.2
+    },
+    {
+      "name": "boost_mix",
+      "label": "Boosting combiné (LightGBM + XGBoost)",
+      "family": "gradient boosting",
+      "verdict": "Variante de XGBoost",
+      "score": 16.9
+    },
+    {
+      "name": "forest_quantile",
+      "label": "Forêt de quantiles",
+      "family": "forêt aléatoire",
+      "verdict": "Variante de la forêt locale",
+      "score": 15.4
+    },
+    {
+      "name": "linear_blend",
+      "label": "Linéaire robuste combiné",
+      "family": "linéaire",
+      "verdict": "Très proche des jours analogues",
+      "score": 15.3
+    },
+    {
+      "name": "seq_momentum",
+      "label": "Linéaire + réseau, avec momentum",
+      "family": "réseau de neurones",
+      "verdict": "Momentum sans gain",
+      "score": 14.9
+    },
+    {
+      "name": "linear_huber",
+      "label": "Linéaire robuste (Huber + Ridge)",
+      "family": "linéaire",
+      "verdict": "Très proche des jours analogues",
+      "score": 14.8
+    },
+    {
+      "name": "regime_mix",
+      "label": "Mélange d'experts par régime",
+      "family": "changement de régime",
+      "verdict": "Très proche des jours analogues",
+      "score": 14.6
+    },
+    {
+      "name": "nn_residual",
+      "label": "Linéaire + réseau résiduel",
+      "family": "réseau de neurones",
+      "verdict": "Très proche des jours analogues",
+      "score": 14.3
+    },
+    {
+      "name": "regime_msr",
+      "label": "Régression à changement de régime",
+      "family": "changement de régime",
+      "verdict": "Moins bonne en validation",
+      "score": 14.3
+    },
+    {
+      "name": "boost_lgbm_l1",
+      "label": "LightGBM, perte absolue",
+      "family": "gradient boosting",
+      "verdict": "Variante de XGBoost",
+      "score": 14.0
+    },
+    {
+      "name": "var_vecm",
+      "label": "VECM robuste (SOFR, TGCR, EFFR)",
+      "family": "système multivarié",
+      "verdict": "Moins bonne en validation",
+      "score": 13.8
+    },
+    {
+      "name": "nn_gru",
+      "label": "Réseau récurrent (GRU)",
+      "family": "réseau de neurones",
+      "verdict": "Très proche de la loi au pb",
+      "score": 13.0
+    },
+    {
+      "name": "seq_transformer",
+      "label": "Petit Transformer",
+      "family": "transformer",
+      "verdict": "Moins bonne en validation",
+      "score": 12.6
+    },
+    {
+      "name": "kalman_local",
+      "label": "Kalman, niveau local",
+      "family": "modèles à état",
+      "verdict": "Moins bonne en validation",
+      "score": 12.6
+    },
+    {
+      "name": "nn_mlp",
+      "label": "Perceptron (MLP)",
+      "family": "réseau de neurones",
+      "verdict": "Très proche des jours analogues",
+      "score": 12.0
+    },
+    {
+      "name": "seq_window10",
+      "label": "Perceptron sur 10 séances glissantes",
+      "family": "réseau de neurones",
+      "verdict": "Moins bonne en validation",
+      "score": 11.5
+    },
+    {
+      "name": "kalman_dma",
+      "label": "Moyenne dynamique de filtres",
+      "family": "modèles à état",
+      "verdict": "Moins bonne en validation",
+      "score": 10.3
+    },
+    {
+      "name": "kalman_tvp",
+      "label": "Régression à coefficients variables",
+      "family": "modèles à état",
+      "verdict": "Moins bonne en validation",
+      "score": 9.5
+    },
+    {
+      "name": "ts_arimax",
+      "label": "ARIMAX (1,1,1) + GARCH",
+      "family": "séries temporelles",
+      "verdict": "Moins bonne en validation",
+      "score": 8.9
+    },
+    {
+      "name": "ts_arimax_mix",
+      "label": "Moyenne ARIMAX différence et niveau + GARCH",
+      "family": "séries temporelles",
+      "verdict": "Moins bonne en validation",
+      "score": 8.5
+    },
+    {
+      "name": "ts_armax_level",
+      "label": "ARMAX (2,1) en niveau + GARCH",
+      "family": "séries temporelles",
+      "verdict": "Écartée, erreur plus forte",
+      "score": 7.9
+    },
+    {
+      "name": "policy_anchor",
+      "label": "Persistance ajustée de la Fed",
+      "family": "référence",
+      "verdict": "Référence à battre",
+      "score": 0.0
+    },
+    {
+      "name": "persistence",
+      "label": "Persistance (SOFR J-1)",
+      "family": "référence",
+      "verdict": "Référence simple",
+      "score": -101.0
+    }
+  ],
+  "summary_fr": "Loi au point de base (ordinale) : choisie sur la validation parce qu'elle est simple et donne une loi de probabilité complète. Sur le test, son erreur moyenne est de 1,49 pb, contre 2,12 pour la référence. L'ordre entre les meilleures méthodes n'est pas établi : leurs écarts sont trop petits.",
+  "generated_at": "2026-12-22T22:52:50+00:00",
+  "signal": {
+    "method": "dir_mix",
+    "threshold": 0.7,
+    "hit_rate_test": 0.8699,
+    "coverage_test": 0.2881,
+    "n_test": 123,
+    "hits_test": 107
+  }
+}

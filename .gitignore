@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.tmp
+data/web/
+/site/
+state/panel.pkl
+state/*.sqlite3-wal
+state/*.sqlite3-shm
+data/raw/treasury_debt_tx.csv

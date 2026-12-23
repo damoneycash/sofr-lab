@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOFR Lab</title>
+<meta name="description" data-i18n-content="app.description" content="Prévision du prochain fixing SOFR à partir des données publiques de la Fed et du Trésor américain.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="static/icon.svg" type="image/svg+xml">
+<link rel="preload" href="static/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="static/theme.js"></script>
+<link rel="stylesheet" href="static/style.css">
+<script type="module" src="static/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu" data-i18n="nav.skip">Aller au contenu</a>
+<header class="top">
+  <a class="brand" href="#/">SOFR Lab</a>
+  <nav aria-label="Pages" data-i18n-label="nav.pages">
+    <a href="#/" data-i18n="nav.home">Prévision</a><a href="#/methodes" data-i18n="nav.methods">Méthodes</a><a href="#/suivi" data-i18n="nav.journal">Suivi réel</a><a href="#/donnees" data-i18n="nav.data">Données</a><a href="#/atelier" data-i18n="nav.workshop">Atelier</a>
+  </nav>
+  <div class="prefs">
+    <div class="seg lang" role="group" aria-label="Langue" data-i18n-label="nav.language">
+      <button type="button" data-lang="fr" lang="fr" title="Français" aria-label="Français" aria-pressed="true">FR</button><button type="button" data-lang="en" lang="en" title="English" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button id="theme" class="quiet" type="button"></button>
+  </div>
+</header>
+<main id="contenu" tabindex="-1"><p class="loading" data-i18n="app.loading">Chargement des données…</p></main>
+<footer>
+  <p data-i18n="app.disclaimer">Estimation statistique, pas un taux officiel ni un conseil. Le SOFR est publié par la Fed de New York.</p>
+  <p id="fresh"></p>
+</footer>
+<noscript><p>Cette page a besoin de JavaScript pour afficher les données. <span lang="en">This page needs JavaScript to display the data.</span></p></noscript>
+</body>
+</html>

@@ -1,0 +1,60 @@
+# Met à jour les données, enregistre les prévisions dans le dépôt, puis publie le site sur GitHub Pages.
+name: Update site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["state/**"]
+  schedule:
+    # Heures UTC. Chaque étape a un passage pour l'heure d'été et un pour l'heure d'hiver de New York.
+    - cron: "12,42 12 * * 1-5"   # publication du SOFR, 8h00 à New York (été)
+    - cron: "12,42 13 * * 1-5"   # publication du SOFR (hiver)
+    - cron: "22,52 17 * * 1-5"   # ON RRP 13h15 et repo 13h45 (été)
+    - cron: "22,52 18 * * 1-5"   # ON RRP et repo (hiver)
+    - cron: "37 20 * * 1-5"      # passage de fin de journée
+    - cron: "17 2 * * 2-6"       # passage de secours, avant la publication suivante
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: |
+          grep -vE '^(jupyter|pytest|matplotlib)' requirements.txt > /tmp/prod.txt
+          pip install -r /tmp/prod.txt httpx
+      - name: Forecast and build the site
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python -m web.publish site
+      - name: Save data in the repository
+        if: always()
+        run: |
+          git config user.name "sofr-lab-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d state ] && git add state
+          git diff --cached --quiet && exit 0
+          git commit -m "Data $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,6 @@
+* text=auto
+*.bat text eol=crlf
+*.csv -text
+*.sqlite3 binary
+*.woff2 binary
+*.ipynb -text

@@ -1,0 +1,12 @@
+**/__pycache__
+**/.pytest_cache
+**/.ipynb_checkpoints
+**/*.tmp
+.git
+.env
+tests
+data/processed
+data/web
+data/raw/treasury_debt_tx.csv
+lancer.bat
+.venv
