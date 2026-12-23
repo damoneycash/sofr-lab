@@ -9,7 +9,7 @@
     "ok": true,
     "rows": 4633,
     "last": "2026-12-23",
-    "checked_at": "2026-12-23T14:57:25+00:00"
+    "checked_at": "2026-12-23T15:01:43+00:00"
   },
   "nyfed_soma": {
     "ok": true,
@@ -22,7 +22,7 @@
     "error": "ReadTimeout",
     "rows": 44906,
     "last": "2026-12-22",
-    "checked_at": "2026-12-23T14:59:28+00:00"
+    "checked_at": "2026-12-23T15:03:46+00:00"
   },
   "treasury_tga": {
     "ok": true,
