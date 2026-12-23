@@ -1,0 +1,10 @@
+target_date,method,label,stage,issued_at,publication_at,data_through,prev,anchor,pred,lo,hi,headline,p_down,p_stable,p_up,d_iorb_bp,signal_threshold,signal,degraded,actual,received_at,revised,error_bp,anchor_error_bp,sense,actual_sense
+2026-12-23,dir_ordinal,Loi au point de base (ordinale),preliminary,2026-12-23T15:00:02+00:00,2026-12-24T13:00:00+00:00,2026-12-22,4.17,4.17,4.16,4.15,4.18,1,0.5485,0.331,0.1204,0.0,,,,,,,,,-1.0,
+2026-12-23,ens_stretch,"Combinaison de huit modèles, étirée",preliminary,2026-12-23T15:00:02+00:00,2026-12-24T13:00:00+00:00,2026-12-22,4.17,4.17,4.17,4.15,4.18,0,0.4238,0.3644,0.2118,0.0,,,,,,,,,-1.0,
+2026-12-23,boost_xgb_huber,"XGBoost, perte de Huber",preliminary,2026-12-23T15:00:02+00:00,2026-12-24T13:00:00+00:00,2026-12-22,4.17,4.17,4.18,4.16,4.19,0,,,,0.0,,,,,,,,,,
+2026-12-23,forest_local,Forêt localement linéaire,preliminary,2026-12-23T15:00:02+00:00,2026-12-24T13:00:00+00:00,2026-12-22,4.17,4.17,4.17,4.16,4.19,0,,,,0.0,,,,,,,,,,
+2026-12-23,struct_liquidity,Modèle structurel de liquidité,preliminary,2026-12-23T15:00:02+00:00,2026-12-24T13:00:00+00:00,2026-12-22,4.17,4.17,4.17,4.15333,4.19144,0,,,,0.0,,,,,,,,,,
+2026-12-23,dir_mix,Sens et amplitude combinés,preliminary,2026-12-23T15:00:02+00:00,2026-12-24T13:00:00+00:00,2026-12-22,4.17,4.17,4.16,4.15,4.18,0,0.5054,0.3191,0.1754,0.0,0.7,0.0,,,,,,,-1.0,
+2026-12-23,analog_days,Jours analogues,preliminary,2026-12-23T15:00:02+00:00,2026-12-24T13:00:00+00:00,2026-12-22,4.17,4.17,4.17,4.15385,4.19301,0,,,,0.0,,,,,,,,,,
+2026-12-23,policy_anchor,Persistance ajustée de la Fed,preliminary,2026-12-23T15:00:02+00:00,2026-12-24T13:00:00+00:00,2026-12-22,4.17,4.17,4.17,4.14,4.191,0,,,,0.0,,,,,,,,,,
+2026-12-23,persistence,Persistance (SOFR J-1),preliminary,2026-12-23T15:00:02+00:00,2026-12-24T13:00:00+00:00,2026-12-22,4.17,4.17,4.17,4.14,4.2,0,,,,0.0,,,,,,,,,,
