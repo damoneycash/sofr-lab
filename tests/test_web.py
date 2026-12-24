@@ -265,6 +265,7 @@ def test_one_source_down_keeps_everything_else(lab):
     lab.world.set("2026-12-16 13:50")
     e.cycle()
     src = {s["name"]: s for s in e.source_list()}
+    assert src["fred"]["shown"] in ("ok", "late")                     # le visiteur voit l'âge des données, pas la panne
     assert src["fred"]["level"] == "down" and src["fred"]["last_ok_at"] == ok_at and not src["fred"]["ok"]
     assert src["nyfed_repo_ops"]["level"] == "ok" and e.snapshot()["status"]["stage"] == "final"
 
@@ -813,7 +814,7 @@ def test_every_name_sent_by_the_server_is_translated():
     need += [f"source.{n}.{x}" for n in sources.SOURCES for x in ("label", "provider", "content")]
     need += [f"tag.{x}" for x in (*FLAGS, "coupons", "policy")] + [f"lab.model.{m}{x}" for m in workshop.MODELS for x in ("", "_text")]
     need += [f"lab.reg.{x}" for x in workshop.STRENGTH] + [f"win.{w}{x}" for w in evaluation.WINDOWS for x in ("", "_note")]
-    need += [f"level.{x}" for x in ("ok", "late", "partial", "down", "missing", "unchecked")]
+    need += [f"level.{x}" for x in ("ok", "late", "partial", "missing", "unchecked")]
     need += [f"home.why_{x}" for x in ("champion", "champion_unavailable", "best_valid", "reference", "treasury_missing")]
     assert not [k for k in need if k not in FR]
 

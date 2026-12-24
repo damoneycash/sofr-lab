@@ -158,12 +158,12 @@ function journalTeaser(S) {
       : h("p", { class: "lead" }, j.targets ? t("journal.registered", { n: j.targets }) : t("journal.none")));
 }
 
-const LEVEL = { ok: "ok", late: "warn", partial: "warn", down: "bad", missing: "bad", unchecked: "wait" };
-const levelState = x => state(LEVEL[x.level], t("level." + x.level));
+// `shown` juge une source sur l'âge de ses données ; `level` garde le détail technique (API en panne).
+const LEVEL = { ok: "ok", late: "warn", partial: "warn", missing: "bad", unchecked: "wait" };
+const levelState = x => state(LEVEL[x.shown], t("level." + x.shown));
 function sourcesSection(S) {
   return h("section", {}, head(t("data.fresh_title"), null, h("a", { href: "#/donnees" }, t("data.open"))),
-    table([[t("data.col_source")], [t("data.col_state")], [t("data.col_last"), 1], [t("data.col_answer"), 1]], S.sources.map(x => [sourceName(x.name), levelState(x), day(x.last), x.last_ok_at ? ago(x.last_ok_at, S.now) : dash]), "stack"),
-    S.sources.some(x => x.level === "down") && h("p", { class: "small", style: "margin-top:10px" }, t("data.down_note")));
+    table([[t("data.col_source")], [t("data.col_state")], [t("data.col_last"), 1], [t("data.col_answer"), 1]], S.sources.map(x => [sourceName(x.name), levelState(x), day(x.last), x.last_ok_at ? ago(x.last_ok_at, S.now) : dash]), "stack"));
 }
 
 /* ---------- Méthodes ---------- */
@@ -281,8 +281,8 @@ export function data(root) {
     h("section", { style: "margin-top:36px" }, head(t("data.sources"), d.refreshing ? t("data.refreshing") : d.next_refresh_at ? t("data.next", { time: stamp(d.next_refresh_at) }) : null),
       table([[t("data.col_source")], [t("data.col_content")], [t("data.col_state")], [t("data.col_last"), 1], [t("data.col_answer"), 1], [t("data.col_rows"), 1]], d.sources.map(x => [
         [h("strong", { style: "font-weight:600" }, sourceName(x.name)), line(named(`source.${x.name}.provider`, ""))], h("span", { class: "small" }, named(`source.${x.name}.content`, "")),
-        [levelState(x), x.level === "down" && line(t("data.last_try", { ago: ago(x.checked_at, d.now) })), x.partial && line(t("data.no_answer", { series: x.partial.map(p => p.toUpperCase()).join(", ") }))],
-        [day(x.last), x.level === "late" && line(t("data.days_old", { n: x.business_days_old }))], x.last_ok_at ? ago(x.last_ok_at, d.now) : dash, int(x.rows)]), "stack")),
+        [levelState(x), x.partial && line(t("data.no_answer", { series: x.partial.map(p => p.toUpperCase()).join(", ") }))],
+        [day(x.last), x.shown === "late" && line(t("data.days_old", { n: x.business_days_old }))], x.last_ok_at ? ago(x.last_ok_at, d.now) : dash, int(x.rows)]), "stack")),
     h("section", {}, head(t("data.variables"), d.target_date ? t("data.variables_text", { day: dayLong(d.target_date) }) : null),
       d.variables.length ? d.variables.map((g, i) => h("details", { class: "group", open: i === 0 }, h("summary", {}, groupName(g.group), h("span", {}, named(`group.${g.group}_text`, ""))),
         table([[t("data.col_variable")], [t("data.col_value"), 1], [t("data.col_before"), 1], [t("data.col_position"), 1]], g.items.map(x => [named("var." + x.name, x.name), value(x.value, x.name), value(x.previous, x.name),

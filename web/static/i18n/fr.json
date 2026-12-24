@@ -49,9 +49,7 @@
   "one": "{n} jour ouvré",
   "other": "{n} jours ouvrés"
  },
- "data.down_note": "Une API en panne n'arrête pas le site : la dernière valeur reçue reste utilisée et l'appel est retenté.",
  "data.fresh_title": "Fraîcheur des données",
- "data.last_try": "Dernier essai {ago}",
  "data.lead": "Tout vient d'API publiques officielles, interrogées automatiquement. Si l'une ne répond pas, la dernière valeur reçue reste utilisée et son âge s'affiche ici.",
  "data.next": "Prochaine actualisation le {time}.",
  "data.no": "non",
@@ -240,7 +238,6 @@
  "lab.win_test": "Ce modèle bat la référence sur une seule période, le test",
  "lab.win_valid": "Ce modèle bat la référence sur une seule période, la validation",
  "lab.years": "{years} dernières années",
- "level.down": "API en panne",
  "level.late": "En retard",
  "level.missing": "Jamais reçue",
  "level.ok": "À jour",

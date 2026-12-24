@@ -49,9 +49,7 @@
   "one": "{n} business day",
   "other": "{n} business days"
  },
- "data.down_note": "An API outage does not stop the site: the last value received stays in use and the call is retried.",
  "data.fresh_title": "Data freshness",
- "data.last_try": "Last attempt {ago}",
  "data.lead": "Everything comes from official public APIs, queried automatically. If one does not respond, the last value received stays in use and its age is shown here.",
  "data.next": "Next refresh {time}.",
  "data.no": "no",
@@ -240,7 +238,6 @@
  "lab.win_test": "This model beats the benchmark in one period only, the test",
  "lab.win_valid": "This model beats the benchmark in one period only, validation",
  "lab.years": "Last {years} years",
- "level.down": "API down",
  "level.late": "Late",
  "level.missing": "Never received",
  "level.ok": "Up to date",

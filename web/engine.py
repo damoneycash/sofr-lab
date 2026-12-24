@@ -345,9 +345,10 @@ class Engine:
             late = None
             if s.get("last"):
                 late = int(np.busday_count(s["last"], str(today.date()), holidays=BDAY.holidays)) if s["last"] <= str(today.date()) else 0
+            fresh = "late" if late is not None and late > NORMAL_AGE.get(n, 5) else "ok"
             level = ("missing" if not s.get("rows") else "down" if s.get("ok") is False else "unchecked" if not s.get("checked_at")
-                     else "partial" if s.get("partial") else "late" if late is not None and late > NORMAL_AGE.get(n, 5) else "ok")
-            out.append({"name": n, "level": level, "business_days_old": late,
+                     else "partial" if s.get("partial") else fresh)
+            out.append({"name": n, "level": level, "shown": fresh if level == "down" else level, "business_days_old": late,
                         **{k: s.get(k) for k in ("ok", "error", "rows", "last", "checked_at", "last_ok_at", "partial")}})
         return out
 

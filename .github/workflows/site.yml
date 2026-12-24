@@ -6,13 +6,9 @@ on:
     branches: [main]
     paths-ignore: ["state/**"]
   schedule:
-    # Heures UTC. Chaque étape a un passage pour l'heure d'été et un pour l'heure d'hiver de New York.
-    - cron: "12,42 12 * * 1-5"   # publication du SOFR, 8h00 à New York (été)
-    - cron: "12,42 13 * * 1-5"   # publication du SOFR (hiver)
-    - cron: "22,52 17 * * 1-5"   # ON RRP 13h15 et repo 13h45 (été)
-    - cron: "22,52 18 * * 1-5"   # ON RRP et repo (hiver)
-    - cron: "37 20 * * 1-5"      # passage de fin de journée
-    - cron: "17 2 * * 2-6"       # passage de secours, avant la publication suivante
+    # Heures UTC. GitHub retarde ou saute souvent des passages : on en prévoit beaucoup pour qu'il en reste assez.
+    - cron: "9,29,49 11-21 * * 1-5"   # publication du SOFR (8h00 à New York), ON RRP (13h15), repo (13h45), fin de journée
+    - cron: "17 0,2,5,8 * * 2-6"      # passages de secours, avant la publication suivante
 permissions:
   contents: write
   pages: write
