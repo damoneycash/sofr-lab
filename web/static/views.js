@@ -1,5 +1,5 @@
 import { familyOf, fieldOf, has, labelOf, lang, rich, t, textOf } from "./i18n.js";
-import { h, s, num, rate, fcst, pval, bp, sbp, pct, share, int, bn, dash, dayLong, dayMid, day, weekday, stamp, stampNY, hourNY, hourHere, sameClock, ago, api, ApiError, errorText, icon, state, segmented, table, SENSES, senseIcon, senseAt } from "./lib.js";
+import { h, s, num, rate, fcst, pval, bp, sbp, pct, share, int, bn, dash, dayLong, dayMid, day, weekday, stamp, stampNY, hourNY, hourHere, sameClock, ago, api, ApiError, errorText, icon, state, segmented, table, SENSES, senseIcon, senseAt, STATIC, trainHere } from "./lib.js";
 import { timeChart, gauge, interval, gainDots, errorBars, contributions } from "./charts.js";
 import { unitOf, PART_UNITS } from "./labels.js";
 
@@ -311,7 +311,7 @@ export function workshop(root) {
       e.preventDefault();
       lab.cfg = read(); lab.error = null;
       if (!lab.cfg.groups.length) { lab.error = new ApiError("lab.pick_one"); show(); return; }
-      lab.promise = api("train", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lab.cfg) })
+      lab.promise = (STATIC ? trainHere(lab.cfg) : api("train", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lab.cfg) }))
         .then(r => { lab.result = r; }, err => { lab.error = err; }).then(() => { lab.promise = null; });
       follow();
     } },

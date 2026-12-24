@@ -55,7 +55,7 @@ Le robot `.github/workflows/site.yml` interroge les API plusieurs fois par jour 
 3. Facultatif : **Settings > Secrets and variables > Actions**, secret `FRED_API_KEY`.
 4. **Actions > Update site > Run workflow**.
 
-Adresse : `https://<compte>.github.io/<dépôt>/`. L'atelier n'est pas en ligne (il demande un serveur) ; il reste disponible avec `lancer.bat`. Avant de modifier le projet sur son PC, faire « Pull » pour récupérer les données ajoutées par le robot.
+Adresse : `https://<compte>.github.io/<dépôt>/`. L'atelier (Sandbox) s'entraîne dans le navigateur du visiteur (`web/static/train.js`), avec les mêmes calculs que `web/workshop.py`. Avant de modifier le projet sur son PC, faire « Pull » pour récupérer les données ajoutées par le robot.
 
 ### Avec un serveur
 

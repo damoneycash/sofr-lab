@@ -24,6 +24,19 @@ def run(panel_path: Path, config: dict, timeout: int) -> dict:
     return json.loads(p.stdout.splitlines()[-1])
 
 
+def dataset(panel) -> dict:
+    """Panel en colonnes, pour l'entraînement dans le navigateur (web/static/train.js)."""
+    import numpy as np
+
+    from sofr_lab.panel import ANCHOR, FEATURE_GROUPS, FEATURES, TARGET, Y
+
+    def col(c):
+        return [float(f"{v:.12g}") if np.isfinite(v) else None for v in panel[c].astype(float)]
+
+    return {"groups": FEATURE_GROUPS, "date": [str(d.date()) for d in panel.index], "target": col(TARGET), "anchor": col(ANCHOR),
+            "y": col(Y), "change": col("sofr_change_bp"), "columns": {c: col(c) for c in FEATURES}}
+
+
 def _method(cfg: dict):
     import numpy as np
     import pandas as pd

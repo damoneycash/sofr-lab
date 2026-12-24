@@ -36,7 +36,7 @@ def test_journal_survives_fresh_machines_and_site_is_complete(lab, tmp_path):  #
     assert 'name="sofr-static"' in html and '="/' not in html       # doit marcher dans un sous-dossier
     assert json.loads((site / "api/state.json").read_text(encoding="utf-8"))["forecast"]["target_date"] == "2026-12-17"
     for f in ("api/journal.json", "api/sources.json", "api/history.json", "api/history/policy_anchor.json", "api/methods/policy_anchor.json",
-              "api/journal/policy_anchor.json", "api/journal.csv", "static/app.js", "static/i18n/en.json"):
+              "api/journal/policy_anchor.json", "api/journal.csv", "api/workshop.json", "api/panel.json", "static/train.js", "static/app.js", "static/i18n/en.json"):
         assert (site / f).stat().st_size > 50, f
 
 

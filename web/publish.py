@@ -16,7 +16,7 @@ from contextlib import closing
 from pathlib import Path
 from urllib.parse import quote
 
-from . import settings  # avant sofr_lab : charge .env
+from . import settings, workshop  # avant sofr_lab : charge .env
 from .catalog import Catalog
 from .engine import Engine
 from .journal import Journal
@@ -57,6 +57,10 @@ def export(engine: Engine, site: Path) -> int:
         save(f"methods/{q}", f"methods/{name}.json")
         save(f"history?method={q}", f"history/{name}.json")
         save(f"journal?method={q}", f"journal/{name}.json")
+    save("workshop", "workshop.json")
+    if engine.panel is not None:   # l'atelier s'entraîne dans le navigateur du visiteur
+        (tmp / "api" / "panel.json").write_text(json.dumps(workshop.dataset(engine.panel), allow_nan=False, separators=(",", ":")), encoding="utf-8")
+        n += 1
     for nb in engine.catalog.notebooks.glob("*.ipynb"):
         save("notebooks/" + quote(nb.name), "notebooks/" + nb.name)
     shutil.rmtree(site, ignore_errors=True)

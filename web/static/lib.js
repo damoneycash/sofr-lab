@@ -83,6 +83,13 @@ function live(body, path) {
   }
   return body;
 }
+/* Atelier sans serveur : le calcul se fait dans un fil séparé, la page reste fluide. */
+export const trainHere = cfg => new Promise((ok, fail) => {
+  const w = new Worker(new URL("train.js", import.meta.url), { type: "module" }), end = f => x => { w.terminate(); f(x); };
+  w.onmessage = ({ data }) => data.error ? end(fail)(new ApiError(data.error)) : end(ok)(data.result);
+  w.onerror = () => end(fail)(new ApiError("error.failed"));
+  w.postMessage({ url: new URL("api/panel.json", document.baseURI).href, cfg });
+});
 export async function api(path, options) {
   let r;
   try { r = await (STATIC ? fetch(fileOf(path), { cache: "no-cache" }) : fetch("api/" + path, options)); } catch { throw new ApiError("error.offline"); }

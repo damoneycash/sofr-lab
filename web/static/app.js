@@ -1,4 +1,4 @@
-import { h, api, ago, errorText, STATIC } from "./lib.js";
+import { h, api, ago, errorText } from "./lib.js";
 import { lang, setLang, t } from "./i18n.js";
 import * as views from "./views.js";
 
@@ -35,8 +35,6 @@ for (const b of langBtns) b.addEventListener("click", async () => {
   requestAnimationFrame(() => requestAnimationFrame(() => { main.style.minHeight = ""; scrollTo(0, y); }));
 });
 
-if (STATIC) document.querySelector('.top nav a[href="#/atelier"]')?.remove();   // l'atelier a besoin d'un serveur
-
 let seen = "", turn = 0;
 const stampOf = S => JSON.stringify([S.generated_at, S.status?.phase, S.status?.stage, S.status?.steps?.map(x => x.due), S.problem, S.forecast?.methods?.length, S.sources.map(x => x.level)]);
 const age = S => { fresh.textContent = S.generated_at ? t(S.refreshing ? "app.computed_refreshing" : "app.computed", { ago: ago(S.generated_at, S.now) }) : ""; };
@@ -62,7 +60,7 @@ async function route({ first, keep } = {}) {
     else if (page === "methodes") await (arg ? views.method(el, decodeURIComponent(arg)) : views.methods(el));
     else if (page === "suivi") await views.journal(el);
     else if (page === "donnees") await views.data(el);
-    else if (page === "atelier" && !STATIC) await views.workshop(el);
+    else if (page === "atelier") await views.workshop(el);
     else el.replaceChildren(h("h1", {}, t("app.not_found")), h("p", { class: "lead" }, h("a", { href: "#/" }, t("app.back_home"))));
     if (page) api("state").then(age).catch(() => {});
   } catch (e) { if (mine === turn) { el.replaceChildren(h("h1", {}, t("app.cannot_show")), h("p", { class: "lead" }, errorText(e))); main.replaceChildren(el); } }
