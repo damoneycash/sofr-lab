@@ -3,42 +3,42 @@
     "ok": true,
     "rows": 12013,
     "last": "2026-12-23",
-    "checked_at": "2026-12-25T22:13:49+00:00"
+    "checked_at": "2026-12-26T06:02:18+00:00"
   },
   "nyfed_repo_ops": {
     "ok": true,
     "rows": 4638,
     "last": "2026-12-24",
-    "checked_at": "2026-12-25T22:13:49+00:00"
+    "checked_at": "2026-12-26T06:02:18+00:00"
   },
   "nyfed_soma": {
     "ok": true,
     "rows": 499,
     "last": "2026-12-23",
-    "checked_at": "2026-12-25T22:13:49+00:00"
+    "checked_at": "2026-12-26T06:02:18+00:00"
   },
   "fred": {
     "ok": true,
     "rows": 44936,
     "last": "2026-12-28",
-    "checked_at": "2026-12-25T22:13:54+00:00"
+    "checked_at": "2026-12-26T06:02:26+00:00"
   },
   "treasury_tga": {
     "ok": true,
     "rows": 8122,
     "last": "2026-12-23",
-    "checked_at": "2026-12-25T22:13:54+00:00"
+    "checked_at": "2026-12-26T06:02:27+00:00"
   },
   "treasury_auctions": {
     "ok": true,
     "rows": 4223,
     "last": null,
-    "checked_at": "2026-12-25T22:13:55+00:00"
+    "checked_at": "2026-12-26T06:02:28+00:00"
   },
   "treasurydirect_recent": {
     "ok": true,
     "rows": 162,
     "last": null,
-    "checked_at": "2026-12-25T22:13:55+00:00"
+    "checked_at": "2026-12-26T06:02:28+00:00"
   }
 }
