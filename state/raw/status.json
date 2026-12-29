@@ -3,42 +3,42 @@
     "ok": true,
     "rows": 12018,
     "last": "2026-12-24",
-    "checked_at": "2026-12-28T21:28:29+00:00"
+    "checked_at": "2026-12-29T03:57:45+00:00"
   },
   "nyfed_repo_ops": {
     "ok": true,
     "rows": 4641,
     "last": "2026-12-28",
-    "checked_at": "2026-12-28T21:28:29+00:00"
+    "checked_at": "2026-12-29T03:57:45+00:00"
   },
   "nyfed_soma": {
     "ok": true,
     "rows": 499,
     "last": "2026-12-23",
-    "checked_at": "2026-12-28T21:28:29+00:00"
+    "checked_at": "2026-12-29T03:57:46+00:00"
   },
   "fred": {
     "ok": true,
-    "rows": 44958,
-    "last": "2026-12-28",
-    "checked_at": "2026-12-28T21:28:34+00:00"
+    "rows": 44964,
+    "last": "2026-12-29",
+    "checked_at": "2026-12-29T03:57:52+00:00"
   },
   "treasury_tga": {
     "ok": true,
     "rows": 8126,
     "last": "2026-12-24",
-    "checked_at": "2026-12-28T21:28:34+00:00"
+    "checked_at": "2026-12-29T03:57:53+00:00"
   },
   "treasury_auctions": {
     "ok": true,
     "rows": 4223,
     "last": null,
-    "checked_at": "2026-12-28T21:28:35+00:00"
+    "checked_at": "2026-12-29T03:57:54+00:00"
   },
   "treasurydirect_recent": {
     "ok": true,
     "rows": 162,
     "last": null,
-    "checked_at": "2026-12-28T21:28:35+00:00"
+    "checked_at": "2026-12-29T03:57:54+00:00"
   }
 }
